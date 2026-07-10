@@ -1,0 +1,16 @@
+vendor
+node_modules
+npm-debug.log
+yarn-error.log
+.env
+.env.*
+.git
+.gitignore
+storage/*.key
+storage/framework/cache/data
+storage/framework/sessions
+storage/framework/views
+storage/logs
+public/hotels
+public/rooms
+public/bookings

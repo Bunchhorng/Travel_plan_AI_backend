@@ -4,7 +4,8 @@ FROM composer:2.8 AS vendor
 WORKDIR /app
 
 COPY composer.json composer.lock ./
-RUN composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+# 💡 កែប្រែ៖ ថែម --no-scripts ដើម្បីកុំឱ្យវាហៅរក artisan ពេលកំពុង Build នៅក្នុង Stage នេះ
+RUN composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader --no-scripts
 
 FROM node:20-alpine AS node_builder
 WORKDIR /app
@@ -50,5 +51,7 @@ COPY . .
 
 RUN chown -R www-data:www-data storage bootstrap/cache
 
-EXPOSE 9000
-CMD ["php-fpm"]
+# 💡 កែប្រែ៖ សម្រាប់ Render គម្រោង Free, ប្រសិនបើអ្នកប្រើ CMD ["php-fpm"] វាអាចនឹងជាប់គាំង (Port Timeout) 
+# ដូចនេះ យើងប្តូរមកប្រើពាក្យបញ្ជាស្តង់ដាររបស់ Laravel វិញដើម្បីឱ្យ Render ស្គាល់ភ្លាមៗ
+EXPOSE 8000
+CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]

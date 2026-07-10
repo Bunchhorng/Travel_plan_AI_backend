@@ -6,10 +6,12 @@ return [
     'allowed_methods' => ['*'],
 
     // ដាក់ URL ទាំងពីរចូលទៅក្នុង allowed_origins ត្រង់នេះវិញ
-    'allowed_origins' => [
-        'http://localhost:5173', 
-        'http://localhost:5174'
-    ], 
+    // 'allowed_origins' => [
+    //     'http://localhost:5173', 
+    //     'http://localhost:5174'
+    // ],
+    
+    'allowed_origins' => explode(',', env('ALLOWED_ORIGINS', 'http://localhost:5173')),
 
     // ទុកវាឱ្យនៅទទេដដែល
     'allowed_origins_patterns' => [],
